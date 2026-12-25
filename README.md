@@ -186,20 +186,7 @@ flutter analyze
 flutter test
 ```
 
-**Before `git push`, verify none of these files are tracked** (all are ignored by `.gitignore`):
-- `dart_defines.json`
-- `android/key.properties`, `*.jks`, `*.keystore`
-- `android/local.properties`
-- `ios/Flutter/Generated.xcconfig`, `ios/Flutter/flutter_export_environment.sh`
-- `.env*`, `google-services.json`, `GoogleService-Info.plist`
-
 ---
-
-## Suggested GitHub Repository Topics (SEO Tags)
-
-Add these tags under **GitHub → About (gear icon) → Topics** to maximize discoverability across GitHub and search engines:
-
-`vedic-astrology` `astrology-app` `flutter` `flutter-web` `android` `ios` `mobile-app` `web-app` `kundli` `birth-chart` `horoscope` `numerology` `lo-shu-grid` `vastu-shastra` `lal-kitab` `ai-astrologer` `astrology-api` `apiclay` `mcp` `open-source`
 
 ## License
 
