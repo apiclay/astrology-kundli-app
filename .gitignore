@@ -1,0 +1,60 @@
+# Local ApiClay public App ID overrides & environment secrets
+dart_defines.json
+dart_defines.*.json
+!dart_defines.example.json
+.env
+.env.*
+!.env.example
+
+# Signing keys, keystores & release credentials (NEVER commit these!)
+**/key.properties
+!**/key.properties.example
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.mobileprovision
+ios/ExportOptions.plist
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ / IDE related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication & Obfuscation
+app.*.symbols
+app.*.map.json
+
+# Android Studio build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/

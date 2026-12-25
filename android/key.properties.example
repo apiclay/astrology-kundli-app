@@ -1,0 +1,7 @@
+# Copy this file to android/key.properties (which is gitignored) and fill in
+# your own keystore values before building a signed Android release APK or AAB.
+# NEVER commit android/key.properties or your .jks keystore file to GitHub!
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=astroveda-release-key.jks
