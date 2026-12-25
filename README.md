@@ -12,6 +12,18 @@ Build and launch your own **open-source Vedic Astrology, Kundli, Horoscope, Nume
 
 ---
 
+## App Screenshots (Live ApiClay Data · Android, iOS & Web)
+
+| My Today — Live Cosmic Dashboard & Active Dasha | Birth Kundli — North & South Indian + 12 Planets |
+| :---: | :---: |
+| ![AstroVeda My Today Dashboard](docs/screenshots/01_today_dashboard.png) | ![AstroVeda North & South Indian Kundli](docs/screenshots/02_birth_kundli.png) |
+
+| Kundli Matchmaking — Composite Score & Numerology | AI Vedic Astrologer — Chart-Grounded Chat & Remedies |
+| :---: | :---: |
+| ![AstroVeda Kundli Matching & Compatibility](docs/screenshots/03_kundli_matching.png) | ![AstroVeda AI Astrologer Chat](docs/screenshots/04_ai_astrologer.png) |
+
+---
+
 ## Key Features — Mobile & Web App (40 Live Vedic Astrology Endpoints)
 
 Every route from `https://apiclay.com/api/astrology` **except `/yearly-report`** is wired up with responsive Material 3 layouts for **phones, tablets, desktops, and web browsers**:
@@ -26,11 +38,10 @@ Every route from `https://apiclay.com/api/astrology` **except `/yearly-report`**
 | **6. Karma, Astrocartography & Vastu Shastra (6)** | `/karma`, `/karma/relocation`, `/vastu`, `/vastu/assess`, `/vastu/goals`, `/vastu/goal` |
 | **7. Ayurveda, Yoga, Meditation & Remedies (9)** | `/yoga/prescription`, `/yoga/plan`, `/meditation/prescription`, `/prakriti-questions`, `/prakriti-assessment`, `/vikriti-questions`, `/vikriti-check`, `/rudraksh`, `/gemstone` |
 
-- **Cross-Platform Mobile & Web UI**: Adaptive `LayoutBuilder` switches cleanly between mobile touch navigation (Android & iOS) and wide desktop/web navigation rails.
-- **Authentic North Indian Diamond & South Indian Square Kundli**: Real ascendant sign numbers, planetary degrees, retrograde `(R)` markers, and active Mahadasha/Antardasha highlights.
-- **Interactive 3×3 Lo Shu Sacred Numerology Grid** & conversational **AI Astrologer** reading cards.
-- **Celestial Midnight & Antique Gold** dark theme (default) + Cosmic Ivory light theme.
-- **Bilingual English (`en`) & Hindi (`हिन्दी`)** toggle, 1-tap global/Indian city presets, and instant **Demo Preview Mode**.
+- **Consumer-Grade 3-Column Web Portal & Mobile Bottom Navigation**: Warm Temple Ivory & Saffron-Gold light theme (default) + optional Celestial Midnight dark mode toggle.
+- **Authentic North Indian Diamond & South Indian Square Kundli**: Real ascendant sign numbers, 12-planet placements table, Vimshottari Mahadasha/Antardasha progress bars & 12-house Sarvashtakavarga strength chart.
+- **Animated Compatibility Ring, 3×3 Lo Shu Grid & Lucky Number Verdict**: Rich visual score gauges, Chaldean vibration cards, and formatted Markdown **AI Astrologer** chat.
+- **Bilingual English (`en`) & Hindi (`हिन्दी`)** toggle, 1-tap global/Indian city presets, optional Developer Mode (in Settings), and instant **Demo Preview Mode**.
 
 ---
 
@@ -174,10 +185,10 @@ Want to build an Astrology app in another framework using the same ApiClay MCP w
 
 ---
 
-## 6. Architecture, Testing & GitHub Privacy Checklist
+## 6. Architecture & Testing
 
 - **Clean Layered MVVM + Repository** (`lib/config`, `lib/domain`, `lib/data`, `lib/ui`)
-- **Responsive Mobile & Web Layout** (`LayoutBuilder` + `NavigationRail` on web/desktop/tablet, scrollable chips on mobile)
+- **Responsive Mobile & Web Layout** (`LayoutBuilder` 3-column portal on web/desktop, bottom navigation on mobile)
 - **Persistent Device Pass Storage** (`SharedPrefsApiClayPassStore`)
 
 Run static analysis and automated tests before opening a PR:

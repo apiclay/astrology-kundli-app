@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../domain/models/astrology_route.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/astro_response_view.dart';
 import '../../../core/widgets/birth_profile_sheet.dart';
 import '../view_models/astrology_view_model.dart';
 
-/// Interactive runner screen for any of the 40 ApiClay Astrology endpoints.
+/// Auto-loading consumer experience page for any of the 40 Vedic Astrology tools.
 class RouteRunnerPage extends StatefulWidget {
   const RouteRunnerPage({
     super.key,
@@ -31,7 +32,8 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
     super.initState();
     switch (widget.route.inputKind) {
       case RouteInputKind.question:
-        _textCtrl.text = 'What career breakthrough awaits me in the next 12 months?';
+        _textCtrl.text =
+            'What career breakthrough awaits me in the next 12 months?';
       case RouteInputKind.luckyNumber:
         _textCtrl.text = '981108';
       case RouteInputKind.compareNames:
@@ -47,6 +49,18 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
       default:
         break;
     }
+
+    // Auto-load immediately so users never land on an empty void!
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (widget.viewModel.resultFor(widget.route.path) == null &&
+          !widget.viewModel.isLoadingRoute(widget.route.path)) {
+        widget.viewModel.runRoute(
+          widget.route,
+          extra: _collectExtraPayload(),
+        );
+      }
+    });
   }
 
   @override
@@ -56,6 +70,10 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
     _targetLonCtrl.dispose();
     super.dispose();
   }
+
+  bool get _needsCustomInput =>
+      widget.route.inputKind != RouteInputKind.standardBirth &&
+      widget.route.inputKind != RouteInputKind.languageOnly;
 
   Map<String, dynamic> _collectExtraPayload() {
     switch (widget.route.inputKind) {
@@ -97,7 +115,11 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
         return {'meta_type': _selectedOption};
       case RouteInputKind.ayurvedaAnswers:
         return {
-          'answers': {'sleep': 'moderate', 'digestion': 'strong', 'frame': 'medium'},
+          'answers': {
+            'sleep': 'moderate',
+            'digestion': 'strong',
+            'frame': 'medium',
+          },
         };
       case RouteInputKind.rectification:
         return {
@@ -127,18 +149,19 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
       appBar: AppBar(
         title: Text(
           route.title,
-          style: const TextStyle(fontWeight: FontWeight.w800),
+          style: AstroVedaTheme.serifDisplay(context, size: 20),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Chip(
-              label: Text(
-                route.path,
-                style: const TextStyle(fontFamily: 'monospace', fontSize: 11.5),
+          if (widget.viewModel.developerMode)
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Chip(
+                label: Text(
+                  route.path,
+                  style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
+                ),
               ),
             ),
-          ),
         ],
       ),
       body: ListenableBuilder(
@@ -152,76 +175,100 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
 
           return Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 920),
+              constraints: const BoxConstraints(maxWidth: 940),
               child: ListView(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
                 children: [
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            route.description,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(height: 1.45),
-                          ),
-                          const SizedBox(height: 14),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              Chip(
-                                avatar: const Icon(Icons.person_rounded, size: 16),
-                                label: Text('${p.name} · ${p.dob} · ${p.tob}'),
-                              ),
-                              Chip(
-                                avatar: const Icon(Icons.translate_rounded, size: 16),
-                                label: Text(p.language == 'hi' ? 'हिन्दी (hi)' : 'English (en)'),
-                              ),
-                              if (route.inputKind ==
-                                  RouteInputKind.partnerComparison)
-                                ActionChip(
-                                  avatar: const Icon(Icons.favorite_rounded, size: 16),
-                                  label: Text('Partner: ${partner.name} (Edit)'),
-                                  onPressed: _editPartner,
-                                ),
-                            ],
-                          ),
-                          ..._buildExtraInputs(route),
-                          const SizedBox(height: 16),
-                          FilledButton.icon(
-                            onPressed: isLoading
-                                ? null
-                                : () => widget.viewModel.runRoute(
-                                      route,
-                                      extra: _collectExtraPayload(),
-                                      forceRefresh: result != null,
-                                    ),
-                            icon: isLoading
-                                ? const SizedBox(
-                                    width: 16,
-                                    height: 16,
-                                    child: CircularProgressIndicator(strokeWidth: 2),
-                                  )
-                                : const Icon(Icons.auto_awesome_rounded),
-                            label: Text(
-                              isLoading
-                                  ? 'Calculating Vedic Reading...'
-                                  : (result == null
-                                      ? 'Generate Vedic Reading'
-                                      : 'Refresh Reading'),
-                              style: const TextStyle(fontWeight: FontWeight.w800),
+                  if (_needsCustomInput) ...[
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              route.description,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                  ),
                             ),
-                          ),
-                        ],
+                            if (route.inputKind ==
+                                RouteInputKind.partnerComparison) ...[
+                              const SizedBox(height: 10),
+                              Wrap(
+                                spacing: 8,
+                                children: [
+                                  ActionChip(
+                                    avatar: const Icon(
+                                      Icons.favorite_rounded,
+                                      size: 15,
+                                    ),
+                                    label: Text(
+                                      'Partner: ${partner.name} (Edit)',
+                                    ),
+                                    onPressed: _editPartner,
+                                  ),
+                                ],
+                              ),
+                            ],
+                            ..._buildExtraInputs(route),
+                            const SizedBox(height: 14),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: FilledButton.icon(
+                                onPressed: isLoading
+                                    ? null
+                                    : () => widget.viewModel.runRoute(
+                                          route,
+                                          extra: _collectExtraPayload(),
+                                          forceRefresh: true,
+                                        ),
+                                icon: isLoading
+                                    ? const SizedBox(
+                                        width: 15,
+                                        height: 15,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      )
+                                    : const Icon(
+                                        Icons.auto_awesome_rounded,
+                                        size: 16,
+                                      ),
+                                label: Text(
+                                  isLoading ? 'Analyzing...' : 'Analyze Now',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
+                    const SizedBox(height: 16),
+                  ],
+                  if (isLoading && result == null)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Center(
+                          child: Column(
+                            children: [
+                              const CircularProgressIndicator(),
+                              const SizedBox(height: 12),
+                              Text('Preparing ${route.title}...'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   if (error != null)
                     Card(
                       color: Theme.of(context).colorScheme.errorContainer,
@@ -230,13 +277,20 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
                         child: Text(
                           error,
                           style: TextStyle(
-                            color: Theme.of(context).colorScheme.onErrorContainer,
+                            color:
+                                Theme.of(context).colorScheme.onErrorContainer,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                     ),
-                  if (result != null) AstroResponseView(result: result),
+                  if (result != null)
+                    AstroResponseView(
+                      result: result,
+                      primaryName: p.name,
+                      partnerName: partner.name,
+                      developerMode: widget.viewModel.developerMode,
+                    ),
                 ],
               ),
             ),
@@ -250,7 +304,7 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
     switch (route.inputKind) {
       case RouteInputKind.question:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           TextField(
             controller: _textCtrl,
             maxLines: 2,
@@ -261,35 +315,35 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
         ];
       case RouteInputKind.luckyNumber:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           TextField(
             controller: _textCtrl,
             decoration: const InputDecoration(
-              labelText: 'Number to Evaluate (phone, house, or plate)',
+              labelText: 'Phone, House, or Vehicle Number',
             ),
           ),
         ];
       case RouteInputKind.compareNames:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           TextField(
             controller: _textCtrl,
             decoration: const InputDecoration(
-              labelText: 'Alternate Name / Brand Spelling',
+              labelText: 'Alternate Name or Brand Spelling',
             ),
           ),
         ];
       case RouteInputKind.kitabEvent:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           TextField(
             controller: _textCtrl,
-            decoration: const InputDecoration(labelText: 'Kitab Event Key'),
+            decoration: const InputDecoration(labelText: 'Event Key'),
           ),
         ];
       case RouteInputKind.vastuGoal:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           TextField(
             controller: _textCtrl,
             decoration: const InputDecoration(
@@ -299,7 +353,7 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
         ];
       case RouteInputKind.transitEvents:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           TextField(
             controller: _textCtrl,
             decoration: const InputDecoration(
@@ -309,20 +363,22 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
         ];
       case RouteInputKind.relocationTarget:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: TextField(
                   controller: _targetLatCtrl,
-                  decoration: const InputDecoration(labelText: 'Target City Lat'),
+                  decoration:
+                      const InputDecoration(labelText: 'Target City Lat'),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: TextField(
                   controller: _targetLonCtrl,
-                  decoration: const InputDecoration(labelText: 'Target City Lon'),
+                  decoration:
+                      const InputDecoration(labelText: 'Target City Lon'),
                 ),
               ),
             ],
@@ -330,7 +386,7 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
         ];
       case RouteInputKind.reportMetaType:
         return [
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           SegmentedButton<String>(
             segments: const [
               ButtonSegment(value: 'rajyog', label: Text('Rajyog')),
@@ -338,8 +394,14 @@ class _RouteRunnerPageState extends State<RouteRunnerPage> {
               ButtonSegment(value: 'remedies', label: Text('Remedies')),
             ],
             selected: {_selectedOption},
-            onSelectionChanged: (s) =>
-                setState(() => _selectedOption = s.first),
+            onSelectionChanged: (s) {
+              setState(() => _selectedOption = s.first);
+              widget.viewModel.runRoute(
+                route,
+                extra: {'meta_type': s.first},
+                forceRefresh: true,
+              );
+            },
           ),
         ];
       default:

@@ -8,7 +8,7 @@ import '../../domain/models/birth_profile.dart';
 import '../services/astrology_api_service.dart';
 
 /// Single source of truth coordinating persistent profiles, ApiClay config,
-/// exact payload assembly for all 40 routes, and session result caching.
+/// exact schema-compliant payload assembly for all 40 routes, and session caching.
 class AstrologyRepository {
   AstrologyRepository({required this.apiService});
 
@@ -70,6 +70,17 @@ class AstrologyRepository {
     required BirthProfile partner,
     Map<String, dynamic> extra = const {},
   }) {
+    // `/initial/chat` strictly declares only dob, tob, lat, lon, language.
+    if (route.path == '/initial/chat') {
+      return {
+        'dob': primary.dob,
+        'tob': primary.tob,
+        'lat': primary.lat,
+        'lon': primary.lon,
+        'language': primary.language,
+      };
+    }
+
     switch (route.inputKind) {
       case RouteInputKind.languageOnly:
         return {

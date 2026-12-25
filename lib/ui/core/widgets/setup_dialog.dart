@@ -2,16 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../../../config/apiclay_config.dart';
 
-/// Dialog for entering public ApiClay Client App IDs (`app_...`) at runtime.
+/// Settings dialog for connecting public ApiClay Client App IDs (`app_...`)
+/// and optionally toggling Developer Mode (to inspect raw API routes & JSON).
 class ApiClaySetupDialog extends StatefulWidget {
   const ApiClaySetupDialog({
     super.key,
     required this.initialConfig,
+    required this.developerMode,
     required this.onSave,
+    required this.onToggleDeveloperMode,
   });
 
   final ApiClayConfig initialConfig;
+  final bool developerMode;
   final ValueChanged<ApiClayConfig> onSave;
+  final ValueChanged<bool> onToggleDeveloperMode;
 
   @override
   State<ApiClaySetupDialog> createState() => _ApiClaySetupDialogState();
@@ -21,6 +26,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
   late final TextEditingController _webCtrl;
   late final TextEditingController _iosCtrl;
   late final TextEditingController _androidCtrl;
+  late bool _devMode;
 
   @override
   void initState() {
@@ -29,6 +35,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
     _iosCtrl = TextEditingController(text: widget.initialConfig.iosAppId);
     _androidCtrl =
         TextEditingController(text: widget.initialConfig.androidAppId);
+    _devMode = widget.developerMode;
   }
 
   @override
@@ -40,6 +47,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
   }
 
   void _save() {
+    widget.onToggleDeveloperMode(_devMode);
     widget.onSave(
       ApiClayConfig(
         webAppId: _webCtrl.text.trim(),
@@ -58,7 +66,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
         children: [
           Icon(Icons.bolt_rounded),
           SizedBox(width: 8),
-          Text('Connect ApiClay Client App'),
+          Text('App Connection & Settings'),
         ],
       ),
       content: ConstrainedBox(
@@ -69,7 +77,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Paste your public ApiClay Client App ID (app_...) generated via ApiClay MCP or apiclay.com/dashboard/client-apps. Never enter a private API key here.',
+                'Paste your public ApiClay Client App ID (app_...) from ApiClay MCP or apiclay.com/dashboard/client-apps. Never enter a secret API key here.',
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall
@@ -99,6 +107,20 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
                   hintText: 'app_YOUR_ANDROID_APP_ID',
                 ),
               ),
+              const SizedBox(height: 14),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text(
+                  'Developer Mode (API Routes & JSON)',
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                ),
+                subtitle: const Text(
+                  'Show endpoint paths & raw JSON inspector inside readings',
+                  style: TextStyle(fontSize: 12),
+                ),
+                value: _devMode,
+                onChanged: (v) => setState(() => _devMode = v),
+              ),
             ],
           ),
         ),
@@ -111,7 +133,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
             _androidCtrl.clear();
             _save();
           },
-          child: const Text('Use Demo Mode'),
+          child: const Text('Demo Preview'),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -119,7 +141,7 @@ class _ApiClaySetupDialogState extends State<ApiClaySetupDialog> {
         ),
         FilledButton(
           onPressed: _save,
-          child: const Text('Save & Connect'),
+          child: const Text('Save'),
         ),
       ],
     );

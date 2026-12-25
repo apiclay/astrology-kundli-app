@@ -2,6 +2,7 @@ import 'package:astroveda_app/config/apiclay_config.dart';
 import 'package:astroveda_app/data/repositories/astrology_repository.dart';
 import 'package:astroveda_app/data/services/astrology_api_service.dart';
 import 'package:astroveda_app/domain/models/astrology_route.dart';
+import 'package:astroveda_app/domain/models/birth_profile.dart';
 import 'package:astroveda_app/main.dart';
 import 'package:astroveda_app/ui/core/widgets/kundli_chart_card.dart';
 import 'package:astroveda_app/ui/core/widgets/lo_shu_grid_card.dart';
@@ -26,6 +27,19 @@ void main() {
     expect(paths, contains('/compatibility'));
     expect(paths, contains('/vastu'));
     expect(paths, contains('/gemstone'));
+  });
+
+  test('/initial/chat payload strictly omits undeclared name & gender fields',
+      () {
+    final repo = AstrologyRepository(apiService: AstrologyApiService());
+    final payload = repo.buildPayload(
+      route: AstrologyRouteCatalog.byPath('/initial/chat'),
+      primary: BirthProfile.samplePrimary,
+      partner: BirthProfile.samplePartner,
+    );
+    expect(payload.keys, containsAll(['dob', 'tob', 'lat', 'lon', 'language']));
+    expect(payload.containsKey('name'), isFalse);
+    expect(payload.containsKey('gender'), isFalse);
   });
 
   test('VedicChartData parses real ApiClay /charts JSON structure accurately',
@@ -88,7 +102,8 @@ void main() {
     expect(roundTrip.webAppId, 'app_example_demo_123456');
   });
 
-  testWidgets('AstroVedaApp renders Cosmic Hero Banner and runs /charts preview',
+  testWidgets(
+      'Consumer AstroVeda auto-loads Today Cosmos, Kundli North/South & Match',
       (tester) async {
     tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1.0;
@@ -103,21 +118,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('AstroVeda'), findsOneWidget);
-    expect(find.text('Full Vedic Birth Chart'), findsWidgets);
+    expect(find.textContaining('Good Cosmic Alignment'), findsOneWidget);
+    expect(find.text('Active Vimshottari Dasha'), findsOneWidget);
 
-    // Tap Full Vedic Birth Chart card and run demo preview
-    await tester.tap(find.text('Full Vedic Birth Chart').first);
+    // Switch directly to Kundli tab — auto-loaded with North & South Indian charts!
+    await tester.tap(find.text('Birth Kundli'));
     await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Generate Vedic Reading'));
-    await tester.pumpAndSettle();
-
     expect(find.textContaining('Vedic Lagna Kundli'), findsOneWidget);
-    expect(find.text('South Indian'), findsOneWidget);
+    expect(find.text('Planetary Placements'), findsOneWidget);
 
-    // Switch to South Indian Kundli view
     await tester.tap(find.text('South Indian'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Fixed Rashi signs'), findsOneWidget);
+
+    // Switch directly to Match tab — auto-loaded Compatibility Showcase!
+    await tester.tap(find.text('Kundli Matching'));
+    await tester.pumpAndSettle();
+    expect(find.text('Numerology & Soul Harmony'), findsOneWidget);
   });
 }

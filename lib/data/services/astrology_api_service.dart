@@ -51,7 +51,7 @@ class AstrologyApiService {
     Map<String, dynamic> payload,
   ) async {
     if (!_started) {
-      await Future<void>.delayed(const Duration(milliseconds: 220));
+      await Future<void>.delayed(const Duration(milliseconds: 160));
       return AstrologyCallResult(
         route: route,
         data: _buildDemoPreview(route, payload),
@@ -103,11 +103,10 @@ class AstrologyApiService {
           'longitude': payload['lon'] ?? 77.2090,
         },
         'planets': [
-          {'name': 'Ascendant', 'house': 1, 'sign': 'Virgo', 'sign_number': 6, 'degree': '12°14′', 'retro': false},
           {'name': 'Sun', 'house': 11, 'sign': 'Cancer', 'sign_number': 4, 'degree': '28°24′', 'retro': false},
           {'name': 'Moon', 'house': 9, 'sign': 'Taurus', 'sign_number': 2, 'degree': '18°56′', 'retro': false},
           {'name': 'Mars', 'house': 8, 'sign': 'Aries', 'sign_number': 1, 'degree': '22°08′', 'retro': false},
-          {'name': 'Mercury', 'house': 12, 'sign': 'Leo', 'sign_number': 5, 'degree': '14°41′', 'retro': false},
+          {'name': 'Mercury', 'house': 12, 'sign': 'Leo', 'sign_number': 5, 'degree': '25°27′', 'retro': false},
           {'name': 'Jupiter', 'house': 11, 'sign': 'Cancer', 'sign_number': 4, 'degree': '06°19′', 'retro': false},
           {'name': 'Venus', 'house': 11, 'sign': 'Cancer', 'sign_number': 4, 'degree': '09°37′', 'retro': false},
           {'name': 'Saturn', 'house': 4, 'sign': 'Sagittarius', 'sign_number': 9, 'degree': '25°11′', 'retro': true},
@@ -115,24 +114,169 @@ class AstrologyApiService {
           {'name': 'Ketu', 'house': 11, 'sign': 'Cancer', 'sign_number': 4, 'degree': '12°52′', 'retro': true},
         ],
         'current_dasha': {
-          'current_dasha_string': 'Jupiter Mahadasha · Saturn Antardasha',
+          'current_dasha_string': 'Jupiter-Venus-Venus-Rahu-Mercury',
           'mahadasha_lord': 'Jupiter',
-          'antardasha_lord': 'Saturn',
-          'pratyantardasha_lord': 'Mercury',
-          'birth_nakshatra': 'Rohini (Pada 3)',
+          'antardasha_lord': 'Venus',
+          'birth_nakshatra': 'Rohini',
+          'mahadasha': {
+            'lord': 'Jupiter',
+            'duration_years': 16,
+            'elapsed_years': 8.1,
+            'remaining_years': 7.9,
+            'start_date': '2018-12-02',
+            'end_date': '2034-12-02',
+          },
+          'antardasha': {
+            'lord': 'Venus',
+            'duration_months': 32.0,
+            'elapsed_months': 2.4,
+            'remaining_months': 29.6,
+            'start_date': '2026-10-14',
+            'end_date': '2029-06-14',
+          },
+        },
+        'ashtakavarga': {
+          'lagna_sign': 6,
+          'sarvashtakavarga': {
+            'scores': [28, 37, 31, 31, 19, 22, 31, 23, 31, 26, 33, 25],
+            'total': 337,
+          },
         },
         'name_letter_info': {
           'moon_nakshatra': 'Rohini',
-          'moon_pada': 3,
           'recommended_letter': 'Vi',
           'recommended_letter_devanagari': 'वी',
-          'nakshatra_lord': 'Moon',
         },
-        'moon_nakshatra_details': {
-          'nakshatra_name': 'Rohini',
-          'summary': lang == 'hi'
-              ? 'रोहिणी नक्षत्र रचनात्मकता, स्थिरता और नेतृत्व क्षमता प्रदान करता है।'
-              : 'Rohini Nakshatra confers creative magnetism, steady ambition, and strong resourcefulness.',
+      };
+    }
+
+    if (route.path == '/astrological-attributes') {
+      return {
+        'success': true,
+        'data': {
+          'attributes': {
+            'dosha_profile': {'astrological_tendency': 'Pitta-Kapha'},
+            'elemental_imbalance': {
+              'analysis':
+                  'A touch of extra Fire adds spark to your day — channel that drive purposefully, while Air invites a meaningful conversation and Earth asks for one concrete step.',
+              'balance': {'Fire': 34.0, 'Water': 27.5, 'Earth': 20.0, 'Air': 18.5},
+            },
+            'lucky_numbers': {
+              'lucky': [
+                {'number': 2, 'score': 6.94},
+                {'number': 11, 'score': 6.94},
+                {'number': 20, 'score': 6.94},
+                {'number': 9, 'score': 4.43},
+              ],
+            },
+            'lucky_letters': {
+              'lucky': [
+                {'letter': 'T', 'score': 7.37},
+                {'letter': 'H', 'score': 7.21},
+                {'letter': 'G', 'score': 6.65},
+                {'letter': 'V', 'score': 4.83},
+              ],
+            },
+            'lucky_colors': {
+              'element_support': [
+                {
+                  'element': 'Water',
+                  'support_colors': ['Blue', 'White', 'Silver', 'Sea Green'],
+                  'aromas': ['Jasmine', 'Sandalwood'],
+                },
+              ],
+            },
+            'planet_strength_index': {
+              'Jupiter': {'natal_sign': 'Cancer', 'natal_strength': 'exalted', 'score': 82.0},
+              'Mars': {'natal_sign': 'Aries', 'natal_strength': 'own_sign', 'score': 76.0},
+              'Moon': {'natal_sign': 'Taurus', 'natal_strength': 'exalted', 'score': 88.0},
+              'Mercury': {'natal_sign': 'Leo', 'natal_strength': 'neutral', 'score': 62.0},
+            },
+          },
+        },
+      };
+    }
+
+    if (route.path == '/numerology/check_number') {
+      final numStr = (payload['number'] ?? '981108').toString();
+      return {
+        'success': true,
+        'data': {
+          'input': {'number': numStr, 'digit_count': numStr.length},
+          'system': payload['system'] ?? 'chaldean',
+          'verdict': {
+            'icon': '✅',
+            'label': 'Good Match — Expression aligns',
+            'level': 'good_match',
+            'matched_labels': ['Expression'],
+          },
+          'reduction': {
+            'root': 9,
+            'steps': [27, 9],
+            'compound_meaning': {
+              'name': 'The Sceptre / Spiritual Authority',
+              'number': 27,
+              'symbol': 'Royal Sceptre',
+              'plain_english':
+                  'Compound 27 brings wise authority and quiet influence — strong for leadership, teaching, and advisory roles.',
+            },
+          },
+          'root_profile': {
+            'number': 9,
+            'planet': 'Mars',
+            'meaning': {
+              'label': 'The Humanitarian',
+              'emoji': '🌍',
+              'element': 'Fire',
+              'colour_hex': '#ef4444',
+              'ruling_planet': 'Mars',
+              'strength_rating': 8,
+              'keyword_tags': ['compassion', 'completion', 'wisdom', 'service'],
+              'plain_english':
+                  'Number 9 carries generous leadership, completion energy, and magnetic conviction.',
+            },
+            'lucky_attributes': {
+              'colour_hex': '#dc2626',
+              'colour_name': 'Red / Coral',
+              'day': 'Tuesday',
+              'direction': 'South',
+              'metal': 'Copper',
+              'stone': 'Red Coral',
+              'lucky_numbers': [9, 18, 27, 36],
+            },
+          },
+          'matches': [
+            {
+              'label': 'Life Path',
+              'number': 6,
+              'match': false,
+              'compatibility': {
+                'score': 9.5,
+                'harmony_note':
+                    'Deeply harmonious combination — generous, creative, and magnetic.',
+              },
+            },
+            {
+              'label': 'Expression',
+              'number': 9,
+              'match': true,
+              'compatibility': {
+                'score': 7.5,
+                'harmony_note':
+                    'Exact vibrational match with your Expression number.',
+              },
+            },
+            {
+              'label': 'Soul Urge',
+              'number': 5,
+              'match': false,
+              'compatibility': {
+                'score': 8.0,
+                'harmony_note':
+                    'Freedom meets purpose in an expansive combination.',
+              },
+            },
+          ],
         },
       };
     }
@@ -147,13 +291,10 @@ class AstrologyApiService {
           'psychic_number': 6,
           'soul_urge': 5,
           'personal_year': 6,
-          'personal_month': 9,
-          'personal_day': 7,
           'lo_shu': {
             'grid': {'1': 2, '5': 1, '8': 1, '9': 2},
             'present': [1, 5, 8, 9],
             'absent': [2, 3, 4, 6, 7],
-            'arrows_present': ['determination_9_5_1'],
             'planes': {
               'will': {'label': 'Will Plane (9-5-1)', 'score': 'Complete', 'strength': 'strong'},
               'practical': {'label': 'Practical Plane (8-1-6)', 'score': '2/3', 'strength': 'partial'},
@@ -161,63 +302,171 @@ class AstrologyApiService {
               'emotional': {'label': 'Emotional Plane (3-5-7)', 'score': '1/3', 'strength': 'weak'},
             },
           },
-          'meta': {
-            'name': name,
-            'dob': dob,
-            'system': payload['system'] ?? 'chaldean',
-            'language': lang,
+        },
+      };
+    }
+
+    if (route.path == '/bounty_query') {
+      final q = (payload['question_text'] ??
+              'What career breakthrough awaits me in the next 12 months?')
+          .toString();
+      return {
+        'success': true,
+        'count': 1,
+        'replies': [
+          {
+            'question_text': q,
+            'engines_used': ['attributes', 'bnn', 'gemstone_rudraksha', 'jaimini', 'lal_kitab', 'mantras'],
+            'free_text':
+                'A strong **career breakthrough** is building over the next 12 months, propelled by **Jupiter, Sun & Venus in your 11th house of gains** (Career Score: **60**).',
+            'paid_text':
+                '## Answer\nYour 11th house of income and networks is activated by **Exalted Jupiter**, **Sun**, and **Venus**, opening doors to senior responsibility and new revenue streams.\n\n## Key Findings\n- **Ascendant:** Virgo (Mercury Lord)\n- **Active Dasha:** Jupiter Mahadasha → Venus Antardasha\n- **Raj Yogas:** **14 Yogas** detected — strongest is **Sarala Yoga**\n\n## Recommended Practice\n- **Primary Gemstone:** **Emerald (पन्ना)** in Gold/Silver on Wednesday morning\n- **Mantra:** *Om Budhaya Namah* × 108 on Wednesdays',
+          },
+        ],
+      };
+    }
+
+    if (route.path == '/initial/chat') {
+      return {
+        'success': true,
+        'response': {
+          'ascendant': [
+            {
+              'ascendant': 'Virgo',
+              'ascendant_degree': 28.71,
+              'ascendant_lord': 'Mercury',
+              'ascendant_nakshatra': 'Chitra',
+              'day_for_fasting': 'Wednesday',
+              'flagship_qualities':
+                  'Kanya Lagna natives unite Mercury\'s sharp precision with grounded practicality — excelling at strategy, systems, leadership, and craftsmanship.',
+              'bad_qualities': 'Overthinking, Perfectionism, Self-criticism',
+              'gayatri_mantra':
+                  'Om Budhagrahaya Vidmahe Indu Putraya Dheemahi Tanno Budhah Prachodayat',
+              'general_prediction':
+                  'Ruled by Mercury, you thrive in analytical leadership, technology, medicine, research, and high-trust advisory roles.',
+            },
+          ],
+          'personal_characteristics': [
+            {
+              'current_house': 1,
+              'current_zodiac': 'Virgo',
+              'lord_of_zodiac': 'Mercury',
+              'lord_strength': 'Strong',
+              'personalised_prediction':
+                  'Composed presence, observant intellect, and steady growth through disciplined craft.',
+            },
+            {
+              'current_house': 11,
+              'current_zodiac': 'Cancer',
+              'lord_of_zodiac': 'Moon',
+              'lord_strength': 'Exalted',
+              'personalised_prediction':
+                  'Abundant networks, mentors, and long-term prosperity blessed by Jupiter and Venus.',
+            },
+          ],
+          'planet_details': {
+            'lucky_colors': ['Emerald Green', 'White', 'Soft Gold'],
+            'lucky_gem': ['Emerald (Panna)', 'Diamond'],
+            'lucky_letters': ['P', 'T', 'N', 'V'],
+            'current_dasa': 'Jupiter → Venus',
           },
         },
       };
     }
 
-    if (route.path == '/initial/chat' || route.path == '/bounty_query') {
-      final question = payload['question_text']?.toString();
+    if (route.path.startsWith('/compatibility')) {
       return {
         'success': true,
-        'response': {
-          if (question != null && question.isNotEmpty) 'your_question': question,
-          'ascendant': lang == 'hi'
-              ? 'कन्या लग्न (Virgo): विश्लेषणात्मक बुद्धि, व्यावहारिक निर्णय और सटीक योजना आपकी मुख्य शक्ति है।'
-              : 'Virgo Ascendant (Kanya Lagna): Sharp analytical clarity, structured execution, and calm problem-solving guide your outer path.',
-          'personal_characteristics': lang == 'hi'
-              ? 'वृषभ चंद्रमा (रोहिणी नक्षत्र) आपको भावनात्मक धैर्य, कलात्मक रुचि और दीर्घकालिक समृद्धि की ओर ले जाता है।'
-              : 'Your Moon in Taurus (Rohini Nakshatra) brings grounded emotional patience, artistic taste, and steady long-term prosperity.',
-          'planet_aspects':
-              'Exalted Jupiter & Venus in the 11th house of gains create a supportive Dhan & Labha Yoga — strong networks and mentorship accelerate career breakthroughs.',
-          'remedy_tip':
-              'Start key initiatives on Wednesdays or Thursdays; keep a clear northeast study/work corner to strengthen Mercury & Jupiter clarity.',
+        'master_compatibility': {
+          'advanced_composite_score': 79.21,
+          'compatibility_level': 'Strong Match',
+          'recommendation':
+              'Deep emotional resonance with complementary strengths and strong shared growth potential.',
+          'parameters': {
+            'arudha_lagna': {
+              'label': 'Arudha Lagna Harmony',
+              'compatibility': 72.0,
+              'level': 'Supportive Signs',
+              'comprehensive_analysis':
+                  'Supportive perception and mutual respect minimize ego friction.',
+            },
+            'emotional_moon': {
+              'label': 'Moon & Emotional Sync',
+              'compatibility': 86.0,
+              'level': 'Highly Auspicious',
+              'comprehensive_analysis':
+                  'Trine Moon alignment creates natural warmth, trust, and calm understanding.',
+            },
+          },
+        },
+        'numerology_compatibility': {
+          'overall_score': 73,
+          'compatibility_level': 'Excellent',
+          'verdict': 'Strong Compatibility',
+          'verdict_detail':
+              'Shared values and complementary drives foster effortless teamwork and deep affection.',
+          'comparisons': [
+            {
+              'dimension': 'Life Path',
+              'number_a': 6,
+              'number_b': 9,
+              'score': 95.0,
+              'harmony_note':
+                  'One of the warmest pairings in numerology — generous, romantic, and purpose-driven.',
+            },
+            {
+              'dimension': 'Soul Urge',
+              'number_a': 5,
+              'number_b': 3,
+              'score': 82.0,
+              'harmony_note':
+                  'Playful communication and creative spontaneity keep the bond vibrant.',
+            },
+          ],
+        },
+        'house_compatibility': {
+          'interpretation': 'Supportive',
+          'overall_score': 74,
+          'house_details': [
+            {'house': 7, 'average_score': 82.0, 'person1_score': 80.0, 'person2_score': 84.0},
+            {'house': 5, 'average_score': 78.0, 'person1_score': 75.0, 'person2_score': 81.0},
+            {'house': 11, 'average_score': 85.0, 'person1_score': 88.0, 'person2_score': 82.0},
+          ],
         },
       };
     }
 
-    if (route.path.startsWith('/compatibility')) {
-      final p1 = payload['profile1'] as Map<String, dynamic>?;
-      final p2 = payload['profile2'] as Map<String, dynamic>?;
+    if (route.path == '/transit') {
       return {
         'success': true,
-        'pair': '${p1?['name'] ?? name} & ${p2?['name'] ?? 'Meera Iyer'}',
-        'overall_harmony_score': '29.5 / 36 (82%) · Auspicious Match',
-        'highlights': {
-          'emotional_sync': 'High (Moon trine harmony — deep mutual comfort)',
-          'communication': 'Strong (Mercury-Venus alignment supports candid dialogue)',
-          'long_term_growth': 'Very Positive (Jupiter blesses shared goals & prosperity)',
+        'current_transit': {
+          'ayanamsha': 'Lahiri',
+          'planetary_positions': [
+            {'name': 'Sun', 'zodiac_sign': 'Sagittarius', 'formatted_position': "9° 38' Sagittarius", 'is_retrograde': false},
+            {'name': 'Moon', 'zodiac_sign': 'Cancer', 'formatted_position': "2° 37' Cancer", 'is_retrograde': false},
+            {'name': 'Mercury', 'zodiac_sign': 'Sagittarius', 'formatted_position': "5° 37' Sagittarius", 'is_retrograde': false},
+            {'name': 'Venus', 'zodiac_sign': 'Libra', 'formatted_position': "23° 05' Libra", 'is_retrograde': false},
+            {'name': 'Mars', 'zodiac_sign': 'Leo', 'formatted_position': "14° 42' Leo", 'is_retrograde': false},
+            {'name': 'Jupiter', 'zodiac_sign': 'Leo', 'formatted_position': "2° 31' Leo", 'is_retrograde': true},
+            {'name': 'Saturn', 'zodiac_sign': 'Pisces', 'formatted_position': "13° 53' Pisces", 'is_retrograde': false},
+          ],
         },
-        'guidance':
-            'Connect your free ApiClay public App ID in Settings to run full live Ashtakoot & multi-sector compatibility calculations.',
+        'transit_analysis': {
+          'fastest_moving': 'Moon',
+          'retrograde_planets': ['Jupiter', 'Uranus', 'Rahu', 'Ketu'],
+          'total_planets': 13,
+        },
       };
     }
 
     return {
       'success': true,
-      'route': route.vendorRoute,
-      'profile': '$name · $dob $tob ($lang)',
-      'preview_summary':
-          'Interactive Demo Preview for ${route.title}. Tap the Settings gear icon and paste your free ApiClay public App ID (app_...) to fetch live Vedic calculations directly via the apiclay SDK — zero backend needed.',
-      'key_insights': [
-        'Endpoint wired: POST ${route.vendorRoute}',
-        'Language active: ${lang == 'hi' ? 'Hindi (हिन्दी)' : 'English (en)'}',
-        'Security model: Public App ID only — zero secret API keys inside the app',
+      'summary':
+          'Connect your free ApiClay public App ID in Settings to fetch real-time Vedic calculations for ${route.title}.',
+      'highlights': [
+        'Profile: $name ($dob · $tob)',
+        'Language: ${lang == 'hi' ? 'हिन्दी' : 'English'}',
+        'Powered directly by ApiClay SDK — zero backend server needed',
       ],
     };
   }
