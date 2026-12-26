@@ -5,10 +5,22 @@
 [![ApiClay Astrology API](https://img.shields.io/badge/ApiClay-40%20Vedic%20Endpoints-6366F1.svg)](https://apiclay.com/api/astrology)
 [![MCP Ready](https://img.shields.io/badge/ApiClay%20MCP-Antigravity%20%7C%20Claude%20%7C%20ChatGPT-4ADE80.svg)](https://apiclay.com/solutions/mcp-server)
 [![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Server%20Required-10B981.svg)](https://pub.dev/packages/apiclay)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Build%20Walkthrough%20%26%20Demo-EF4444.svg?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=8X-SQXnJnMM)
 
 Build and launch your own **open-source Vedic Astrology, Kundli, Horoscope, Numerology, Matchmaking, Lal Kitab, Vastu Shastra, AI Astrologer & Ayurveda Wellness** app across **Android, iOS, and Web** from a single **Flutter** codebase — powered by the **[ApiClay Astrology API](https://apiclay.com/api/astrology)** (`40` live endpoints) and the official **[`apiclay`](https://pub.dev/packages/apiclay)** Dart SDK, **with zero backend server and zero secret API keys inside your app**.
 
 > **Build for any platform:** This open-source repository ships a single **Flutter** codebase targeting **Android (APK / Play Store AAB), iOS (App Store IPA), and Web (Progressive Web App / Static Hosting)**. Prefer another stack? Connect **ApiClay MCP** (`https://api.apiclay.com/v1/mcp`) once and let Antigravity, Claude Code, or ChatGPT auto-wire **Flutter**, **Native iOS (Swift)**, **Native Android (Kotlin)**, **React Native / Expo**, **Capacitor / Ionic**, or **Web (Next.js / React / Vue)**.
+
+---
+
+## Watch How It Was Built — Video Demos & Walkthrough Instructions
+
+Watch step-by-step how AstroVeda was built with **1 ApiClay API Key + ApiClay MCP + AI** — zero backend server and zero secret API keys in the app:
+
+| Full Step-by-Step Build & Live App Demo (4:39) | Quick-Start Build Demo in Under 5 Minutes (2:46) |
+| :---: | :---: |
+| [![Build a FREE Open Source Astrology & Kundli App with AI + ApiClay MCP (Android, iOS, Web)](https://i.ytimg.com/vi/8X-SQXnJnMM/maxresdefault.jpg)](https://www.youtube.com/watch?v=8X-SQXnJnMM) | [![Build an Astrology & Kundli App in Less Than 5 Minutes (Android, iOS, Web) with AI + ApiClay MCP](https://i.ytimg.com/vi/otoB-9Mj9PQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=otoB-9Mj9PQ) |
+| [**▶ Watch Full Build Walkthrough & Demo**](https://www.youtube.com/watch?v=8X-SQXnJnMM)<br><sub>Create 1 API key → connect ApiClay MCP (Claude Code, Cursor, Antigravity & ChatGPT) → prompt AI → auto-create Client Apps & tour the live app.</sub> | [**▶ Watch Under-5-Minute Build Demo**](https://www.youtube.com/watch?v=otoB-9Mj9PQ)<br><sub>Fast real-time walkthrough of ApiClay MCP tool calls, official SDKs, automated tests & live Kundli, Lo Shu Grid & Hindi AI Astrologer demo.</sub> |
 
 ---
 
@@ -46,6 +58,8 @@ Every route from `https://apiclay.com/api/astrology` **except `/yearly-report`**
 ---
 
 ## 1. Generate an ApiClay API Key (For Your AI Tool Only)
+
+> **Prefer to follow along by video?** Watch the [Full Build Walkthrough & Demo (4:39)](https://www.youtube.com/watch?v=8X-SQXnJnMM) or the [Under-5-Minute Quick Build Demo (2:46)](https://www.youtube.com/watch?v=otoB-9Mj9PQ) to see every step below performed live.
 
 > **Security Golden Rule:** Your **ApiClay API Key** (`apiclay_...`) stays **only** inside your local AI assistant settings (Antigravity / Claude Code / Cursor). **Never** paste a secret API key into mobile or web app code or commit it to GitHub. Your Flutter app uses **only** a safe, public **Client App ID (`app_...`)**.
 
